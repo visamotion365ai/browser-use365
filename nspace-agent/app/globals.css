@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/70 bg-white/70 backdrop-blur-md;
+  }
+
+  .glass-strong {
+    @apply border border-white/80 bg-white/85 backdrop-blur-xl;
+  }
+
+  .card {
+    @apply rounded-4xl border border-line bg-white shadow-card;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+
+  .icon-btn {
+    @apply focus-ring inline-flex h-9 w-9 items-center justify-center rounded-xl text-gray-500 transition-all duration-300 ease-spring hover:bg-gray-100 hover:text-gray-800 active:scale-95 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .code-chip {
+    @apply inline-flex items-center rounded-md border border-line bg-gray-50 px-1.5 py-0.5 font-mono text-[0.78em] font-medium text-gray-700;
+  }
+}
+
+@layer utilities {
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 24, 39, 0.16) transparent;
+  }
+
+  .scroll-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background: rgba(17, 24, 39, 0.14);
+    border-radius: 999px;
+  }
+
+  .scroll-slim::-webkit-scrollbar-thumb:hover {
+    background: rgba(17, 24, 39, 0.24);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::selection {
+  background: rgba(7, 94, 84, 0.18);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(17, 24, 39, 0.04) 25%, rgba(17, 24, 39, 0.09) 37%, rgba(17, 24, 39, 0.04) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

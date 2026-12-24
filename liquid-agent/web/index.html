@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Liquid Agent">
+<meta name="description" content="Browser-use AI agent with a Liquid Glass interface.">
+<title>Liquid Agent</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grain"></span>
+</div>
+
+<div class="app">
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Liquid Agent</h1>
+        <p>powered by browser-use</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="pill" id="statePill"><i></i><span id="stateText">idle</span></span>
+      <span class="pill" id="browserPill"><i></i><span id="browserText">browser down</span></span>
+      <button class="ghost" id="installBtn" hidden>Install</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card glass composer">
+      <label class="eyebrow" for="task">Task</label>
+      <textarea id="task" rows="4" autocomplete="off" autocapitalize="sentences" placeholder="Find the number of stars of the browser-use repo and report it"></textarea>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-task="Open example.com and report the page title.">Page title</button>
+        <button type="button" class="chip" data-task="Find the number of stars of the browser-use repo and report it.">Repo stars</button>
+        <button type="button" class="chip" data-task="Search for today's weather in my city and summarize it in three lines.">Weather</button>
+      </div>
+      <div class="controls">
+        <label class="field">
+          <span>Model</span>
+          <select id="model"></select>
+        </label>
+        <label class="field narrow">
+          <span>Max steps</span>
+          <input id="steps" type="number" min="1" max="200" value="40" inputmode="numeric">
+        </label>
+        <div class="actions">
+          <button id="runBtn" class="primary" type="button">Run</button>
+          <button id="stopBtn" class="ghost" type="button" disabled>Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card glass live">
+      <div class="card-head">
+        <span class="eyebrow">Live browser</span>
+        <span class="meta" id="frameMeta">—</span>
+      </div>
+      <div class="stage" id="stage">
+        <img id="frame" alt="Live browser viewport" decoding="async">
+        <div class="stage-empty" id="stageEmpty">The browser starts on the first run and stays open between runs.</div>
+      </div>
+    </section>
+
+    <section class="card glass log">
+      <div class="card-head">
+        <span class="eyebrow">Activity</span>
+        <span class="meta" id="logMeta">0 events</span>
+      </div>
+      <ul id="log" aria-live="polite"></ul>
+    </section>
+
+    <section class="card glass result">
+      <div class="card-head">
+        <span class="eyebrow">Result</span>
+        <button class="ghost tiny" id="copyBtn" type="button">Copy</button>
+      </div>
+      <pre id="resultText">No run yet.</pre>
+      <dl class="facts" id="facts"></dl>
+    </section>
+  </main>
+</div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

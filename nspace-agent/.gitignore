@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# the fork's root .gitignore ignores *.json — keep the app's own config files tracked
+!package.json
+!package-lock.json
+!tsconfig.json
+!postcss.config.mjs
